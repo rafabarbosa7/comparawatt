@@ -1,0 +1,75 @@
+{
+  "_info": "Parâmetros fiscais e regulatórios (não são preços de comercializadores). Mudam no máximo 1x/ano; o sistema gera um alerta quando o período de validade termina sem ficheiro novo.",
+  "year": 2026,
+  "validFrom": "2026-01-01",
+  "validTo": "2026-12-31",
+  "region": "Portugal continental",
+  "vat": {
+    "normal": 0.23,
+    "reduced": 0.06,
+    "reducedKwhPer30Days": 200,
+    "reducedKwhPer30DaysLargeFamily": 300,
+    "reducedEnergyMaxPowerKva": 6.9,
+    "reducedPowerTermMaxPowerKva": 3.45
+  },
+  "tarPowerEurDay": {
+    "1.15": 0.0573,
+    "2.3": 0.1145,
+    "3.45": 0.1718,
+    "4.6": 0.2291,
+    "5.75": 0.2864,
+    "6.9": 0.3436,
+    "10.35": 0.5154,
+    "13.8": 0.6872,
+    "17.25": 0.8591,
+    "20.7": 1.0309
+  },
+  "iecEurKwh": 0.001,
+  "dgegEurMonth": 0.07,
+  "cavEurMonth": 2.85,
+  "cavExemptBelowAnnualKwh": 400,
+  "sources": [
+    {
+      "label": "ERSExplica — Aplicação do IVA na fatura de eletricidade (fev. 2025)",
+      "url": "https://www.erse.pt/media/tcsfm4n2/ersexplica_iva-fatura_2025.pdf"
+    },
+    {
+      "label": "Diretiva ERSE n.º 10/2025 — Tarifas e preços 2026 (TAR BTN ≤ 20,7 kVA, termo de potência)",
+      "url": "https://www.erse.pt/media/lamnmp31/diretiva-erse-10-2025-tep-se-2026.pdf"
+    },
+    {
+      "label": "Lei n.º 38/2024 — IVA a 6% nos primeiros 200/300 kWh (≤ 6,9 kVA)",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/38-2024"
+    },
+    {
+      "label": "Lei n.º 30/2003 — Contribuição para o Audiovisual (2,85 €/mês; isenção < 400 kWh/ano)",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2003-34481375"
+    },
+    {
+      "label": "ERSE — 10 perguntas e respostas, tarifas de gás natural a partir de 1 de outubro de 2026 (faturas-tipo)",
+      "url": "https://www.erse.pt/media/mcan0ai3/ersexplica-10-perguntas-10-respostas.pdf"
+    }
+  ],
+  "notes": [
+    "IVA a 6% aplica-se à componente fixa da Tarifa de Acesso às Redes (não a todo o termo de potência) para potências ≤ 3,45 kVA; o restante termo de potência paga 23%.",
+    "A Contribuição para o Audiovisual paga IVA a 6%; o IEC e a taxa de exploração DGEG pagam 23%.",
+    "Valores para Portugal continental. Açores e Madeira têm taxas de IVA diferentes e não estão cobertos pelos dados da ERSE usados."
+  ],
+  "gas": {
+    "vat": 0.23,
+    "ispEurKwh": 0.0146,
+    "kwhPerM3": 11.67,
+    "escaloesM3": [
+      220,
+      500,
+      1000,
+      10000
+    ],
+    "calibration": "IVA e ISP (inclui adicionamento de CO2) calibrados para reproduzir as faturas-tipo oficiais da ERSE para o ano gás 2026-2027: 1.º escalão, 1610 kWh/ano = 17,38 €/mês (modelo: 17,35 €); 2.º escalão, 3407 kWh/ano = 32,53 €/mês (modelo: 32,57 €). A confirmar com uma fatura real de gás.",
+    "notes": [
+      "A Taxa de Ocupação do Subsolo (TOS) depende do município e não está incluída por omissão; pode ser indicada a partir da fatura.",
+      "Consumidores economicamente vulneráveis estão isentos de ISP (tarifa social não incluída no cálculo).",
+      "Escalões por consumo anual: 1 até 220 m3, 2 de 221 a 500 m3, 3 de 501 a 1000 m3, 4 de 1001 a 10000 m3."
+    ]
+  }
+}

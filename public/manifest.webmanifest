@@ -1,0 +1,10 @@
+{
+  "name": "Comparador de Eletricidade PT",
+  "short_name": "Comparador PT",
+  "lang": "pt-PT",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#0b5bd3",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

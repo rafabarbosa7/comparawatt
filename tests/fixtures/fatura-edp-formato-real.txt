@@ -1,0 +1,22 @@
+Documento emitido a: 21 de outubro 2026
+Período de faturação: 19 de setembro a 18 de outubro 2026
+A Quanto tenho
+a pagar?
+A B C D
+28,64 €
+3,45 kVA - Simples - Sem ciclo
+Descrição Quantidade x Preço = Valor Desconto Total s/IVA IVA
+Consumo real
+Simples
+19 set a 18 out 2026 125 kWh 0,1671 € 20,89 € 16,71 € 6%
+20% (-4,18 €)
+A 18 de outubro recebemos uma leitura de 4909 em vazio. Assim, o seu consumo real entre estas datas foi 38 kWh (4909 - 4871) em vazio, 27 kWh (2822 - 2795) em ponta e 60 kWh (6526 - 6466) em cheias.
+Potência (3,45 kVA)
+19 set a 18 out 2026 30 dias 0,2891 € 8,67 € 6,94 € 23%
+20% (-1,73 €)
+Tarifa de acesso às redes -30 dias 0,1718 € -5,15 € -5,15 € 23%
+Tarifa de acesso às redes (DL 60/2019) 30 dias 0,1718 € 5,15 € 5,15 € 6%
+Potência 5,15 € (0,1718 € x 30dias)
+Energia Simples 7,59 € (0,0607 € x 125kWh)
+IEC 125 kWh 0,001 € 0,13 € 0,13 € 23%
+Área de cliente em edp.pt ou app EDP

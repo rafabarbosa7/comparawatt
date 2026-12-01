@@ -1,0 +1,12 @@
+EDP Comercial - Comercialização de Energia, S.A.
+Fatura N.º FT 2026/123456
+Período de faturação: 01/10/2026 a 31/10/2026
+Potência contratada: 6,90 kVA   Opção horária: Bi-horária (ciclo diário)
+Preços unitários sem IVA
+Termo de Potência 6,90 kVA 31 dias 0,3456 €/dia 10,71 €
+Energia Fora de Vazio 150 kWh 0,1923 €/kWh 28,85 €
+Energia Vazio 100 kWh 0,1102 €/kWh 11,02 €
+IEC 250 kWh 0,001 €/kWh 0,25 €
+Contribuição Audiovisual 2,85 €
+Consumo total 250 kWh
+Total a pagar 63,47 €

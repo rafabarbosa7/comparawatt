@@ -1,0 +1,10 @@
+Galp Energia
+Gás Natural
+Período de faturação: 05/09/2026 a 04/10/2026
+Escalão de consumo: 2
+Consumo 25 m3 x 11,712 kWh/m3 = 293 kWh
+Termo fixo 30 dias 0,1250 €/dia 3,75 €
+Energia 293 kWh 0,0950 €/kWh 27,84 €
+ISP 293 kWh 0,0146 €/kWh 4,28 €
+Taxa de ocupação do subsolo 30 dias 0,0120 €/dia 0,36 €
+Total a pagar 44,62 €

@@ -1,0 +1,8 @@
+GOLDENERGY Comercializadora de Energia
+Goldenergy
+Consumos de 05-09-2026 a 04-10-2026
+Potência 3,45 kVA
+Tarifa Simples
+Potência 30 dias x 0,2891 €/dia 8,67
+Energia Simples 1.234 kWh x 0,1499 €/kWh 184,98
+Valor a pagar 245,10 €

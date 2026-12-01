@@ -1,0 +1,11 @@
+Endesa
+Eletricidade
+Potência contratada: 4,6 kVA
+Período de faturação: 01/10/2026 a 31/10/2026
+Termo de potência 31 dias 0,3100 €/dia
+Energia simples 200 kWh 0,1500 €/kWh 30,00 €
+Gás Natural
+Escalão 1
+Termo fixo 31 dias 0,0950 €/dia 2,95 €
+Energia 150 kWh 0,1050 €/kWh 15,75 €
+Total a pagar 80,10 €

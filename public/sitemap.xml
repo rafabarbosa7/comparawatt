@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Substitua https://www.example.pt pelo domínio de produção (ver README). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.example.pt/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+</urlset>
