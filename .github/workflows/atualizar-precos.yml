@@ -1,0 +1,64 @@
+# Atualização automática para alojamento estático (ex.: InfinityFree, que não corre Node.js).
+# De hora a hora: recolhe os preços oficiais da ERSE, gera o site estático e envia-o por FTP.
+# Configurar em GitHub → Settings → Secrets and variables → Actions:
+#   FTP_SERVER   (ex.: ftpupload.net — ver "FTP Details" no painel da InfinityFree)
+#   FTP_USERNAME (ex.: if0_12345678)
+#   FTP_PASSWORD (a palavra-passe da conta de alojamento)
+name: Atualizar preços
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # de hora a hora, ao minuto 17 (UTC)
+  workflow_dispatch:        # botão "Run workflow" para correr manualmente
+
+concurrency:
+  group: atualizar-precos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # A base de dados (histórico de preços) é guardada entre execuções na cache do GitHub.
+      - name: Recuperar base de dados
+        uses: actions/cache/restore@v4
+        with:
+          path: data/comparador.db
+          key: db-${{ github.run_id }}
+          restore-keys: db-
+
+      # Se a ERSE falhar ou os dados forem rejeitados, o passo falha: o site NÃO é alterado
+      # (mantém os últimos preços válidos) e o GitHub envia um email de aviso ao dono do repositório.
+      - name: Recolher preços oficiais (ERSE)
+        run: npm run collect
+
+      - name: Gerar site estático
+        run: |
+          DISABLE_SCHEDULER=true PORT=3001 node --disable-warning=ExperimentalWarning server/index.js &
+          for i in $(seq 1 30); do curl -sf http://localhost:3001/healthz && break; sleep 1; done
+          node scripts/build-demo.mjs http://localhost:3001 site --static --auto
+
+      - name: Guardar base de dados
+        uses: actions/cache/save@v4
+        with:
+          path: data/comparador.db
+          key: db-${{ github.run_id }}
+
+      - name: Enviar para o alojamento (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./site/
+          server-dir: /htdocs/
