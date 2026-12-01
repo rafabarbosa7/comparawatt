@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Compare eletricidade e gás natural em Portugal com os preços oficiais de hoje.</strong><br />
-  Gratuito · open source · sem registo · a sua fatura nunca sai do seu dispositivo
+  Gratuito · sem registo · a sua fatura nunca sai do seu dispositivo
 </p>
 
 <p align="center">
