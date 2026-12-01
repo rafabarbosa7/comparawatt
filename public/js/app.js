@@ -17,11 +17,11 @@ const state = {
 };
 
 const PAGES = {
-  inicio: "Comparador de Eletricidade PT — compare tarifários com preços oficiais atualizados",
-  comparar: "Comparar tarifários de eletricidade — Comparador PT",
-  historico: "Histórico de preços da eletricidade — Comparador PT",
-  comercializadores: "Comercializadores de eletricidade em Portugal — Comparador PT",
-  metodologia: "Fontes e metodologia — Comparador PT",
+  inicio: "ComparaWatt — compare eletricidade e gás com preços oficiais atualizados",
+  comparar: "Comparar tarifários de eletricidade e gás — ComparaWatt",
+  historico: "Histórico de preços da eletricidade e gás — ComparaWatt",
+  comercializadores: "Comercializadores de eletricidade e gás em Portugal — ComparaWatt",
+  metodologia: "Fontes e metodologia — ComparaWatt",
 };
 
 /* =========================================================================

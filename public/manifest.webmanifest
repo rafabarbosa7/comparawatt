@@ -1,6 +1,6 @@
 {
-  "name": "Comparador de Eletricidade PT",
-  "short_name": "Comparador PT",
+  "name": "ComparaWatt",
+  "short_name": "ComparaWatt",
   "lang": "pt-PT",
   "start_url": "/",
   "display": "standalone",

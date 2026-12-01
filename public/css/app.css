@@ -594,3 +594,5 @@ tr.detail td { background: var(--surface-2); padding: 0; }
 .hist-controls select#chEnergy, #chEnergy { width: auto; }
 .card-head > select { width: auto; }
 .sum-card:first-child .v { font-size: 19px; line-height: 1.25; }
+
+.brand-accent { background: linear-gradient(90deg, var(--brand), #00b894); -webkit-background-clip: text; background-clip: text; color: transparent; }

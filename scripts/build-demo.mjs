@@ -132,7 +132,7 @@ const banner = AUTO
   ? `<div class="demo-banner" role="note"><div class="container">Preços oficiais da ERSE verificados automaticamente de hora a hora. Última atualização desta página: ${new Date(data.builtAt).toLocaleString("pt-PT", { timeZone: "Europe/Lisbon", dateStyle: "short", timeStyle: "short" })}.</div></div>`
   : `<div class="demo-banner" role="note"><div class="container"><strong>Demonstração</strong> com os preços oficiais da ERSE recolhidos a ${new Date(data.builtAt).toLocaleString("pt-PT", { timeZone: "Europe/Lisbon", dateStyle: "short", timeStyle: "short" })}. Esta cópia não se atualiza sozinha — a versão instalada no servidor verifica a ERSE de hora a hora.</div></div>`;
 const page = `<meta charset="utf-8">
-<title>Comparador de Eletricidade e Gás PT</title>
+<title>ComparaWatt — eletricidade e gás</title>
 <meta name="description" content="Compare todas as ofertas de eletricidade em Portugal com preços oficiais da ERSE.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
