@@ -152,6 +152,11 @@ const banner = AUTO
   : `<div class="demo-banner" role="note"><div class="container"><strong>Demonstração</strong> com os preços oficiais da ERSE recolhidos a ${new Date(data.builtAt).toLocaleString("pt-PT", { timeZone: "Europe/Lisbon", dateStyle: "short", timeStyle: "short" })}. Esta cópia não se atualiza sozinha — a versão instalada no servidor verifica a ERSE de hora a hora.</div></div>`;
 const page = `<meta charset="utf-8">
 <title>ComparaWatt — eletricidade e gás</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b5bd3">
 <meta name="description" content="Compare todas as ofertas de eletricidade em Portugal com preços oficiais da ERSE.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
@@ -188,7 +193,7 @@ if (STATIC) {
   fs.writeFileSync(path.join(dir, "dados-indice.json"), JSON.stringify({ version: Date.now(), builtAt: data.builtAt, parts }));
   const html = '<!doctype html>\n<html lang="pt-PT">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + page;
   fs.writeFileSync(path.join(out, "index.html"), html);
-  for (const f of ["favicon.svg", "robots.txt"]) fs.copyFileSync(path.join(root, "public", f), path.join(out, f));
+  for (const f of ["favicon.svg", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "manifest.webmanifest", "robots.txt"]) fs.copyFileSync(path.join(root, "public", f), path.join(out, f));
   console.log("site estático:", out, Math.round(html.length / 1024) + " KB html,", parts.length, "partes de dados,", Math.round(bytes / 1024) + " KB comprimidos (" + Math.round(json.length / 1024) + " KB sem compressão)");
   process.exit(0);
 }
