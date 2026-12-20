@@ -2,6 +2,8 @@
 // Uso: node scripts/build-demo.mjs http://localhost:3001 <pasta-de-saída>
 // A demo usa os dados reais recolhidos nesse momento, mas NÃO se atualiza sozinha.
 import fs from "node:fs";
+import zlib from "node:zlib";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,10 +52,27 @@ let app = strip(rd("public/js/app.js")).replace('const { readInvoice } = await i
 const mock = `
 let DATA = null;
 const INLINE = document.getElementById("demo-data");
-async function loadParts() {
-  const idx = await fetch("dados-indice.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("sem índice"); return r.json(); });
-  const parts = await Promise.all(idx.parts.map((f) => fetch(f + "?v=" + idx.version).then((r) => r.text())));
-  return JSON.parse(parts.join(""));
+/** Lê uma parte dos dados: aceita ficheiros comprimidos (gzip) ou já descomprimidos pelo servidor. */
+async function readPart(name) {
+  const r = await fetch(name);
+  if (!r.ok) throw new Error("parte em falta: " + name);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).text();
+  }
+  return new TextDecoder().decode(buf);
+}
+async function loadParts(attempt = 0) {
+  try {
+    const idx = await fetch("dados-indice.json?t=" + Date.now(), { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error("sem índice"); return r.json(); });
+    const parts = await Promise.all(idx.parts.map(readPart));
+    return JSON.parse(parts.join(""));
+  } catch (e) {
+    // Uma atualização pode estar a meio: tenta de novo uma vez passados alguns segundos.
+    if (attempt < 1) { await new Promise((res) => setTimeout(res, 4000)); return loadParts(attempt + 1); }
+    throw e;
+  }
 }
 const READY = (INLINE ? Promise.resolve(JSON.parse(INLINE.textContent)) : loadParts().catch(() => fetch("data.json").then((r) => r.json()))).then((d) => { DATA = d; });
 async function api(p) {
@@ -153,17 +172,24 @@ if (STATIC) {
   // Tudo na mesma pasta (sem subpastas): mais simples de enviar pelo gestor de ficheiros.
   const dir = out;
   for (const f of fs.readdirSync(out)) if (/^dados-/.test(f)) fs.rmSync(path.join(out, f));
+  // Cada parte é comprimida (gzip, ~6x menor) e o nome inclui um resumo do conteúdo:
+  //  - partes que não mudaram têm o mesmo nome e não voltam a ser enviadas;
+  //  - partes novas têm nomes novos, por isso um envio interrompido nunca mistura versões:
+  //    o índice (dados-indice.json) só aponta para elas quando também ele é substituído.
   const parts = [];
-  for (let i = 0, n = 0; i < json.length; i += 800_000, n++) {
-    const f = `dados-${n}.json`;
-    fs.writeFileSync(path.join(dir, f), json.slice(i, i + 800_000));
+  let bytes = 0;
+  for (let i = 0; i < json.length; i += 800_000) {
+    const gz = zlib.gzipSync(Buffer.from(json.slice(i, i + 800_000), "utf8"), { level: 9 });
+    const f = `dados-${crypto.createHash("sha1").update(gz).digest("hex").slice(0, 12)}.json.gz`;
+    fs.writeFileSync(path.join(dir, f), gz);
     parts.push(f);
+    bytes += gz.length;
   }
   fs.writeFileSync(path.join(dir, "dados-indice.json"), JSON.stringify({ version: Date.now(), builtAt: data.builtAt, parts }));
   const html = '<!doctype html>\n<html lang="pt-PT">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + page;
   fs.writeFileSync(path.join(out, "index.html"), html);
   for (const f of ["favicon.svg", "robots.txt"]) fs.copyFileSync(path.join(root, "public", f), path.join(out, f));
-  console.log("site estático:", out, Math.round(html.length / 1024) + " KB html,", parts.length, "partes de dados");
+  console.log("site estático:", out, Math.round(html.length / 1024) + " KB html,", parts.length, "partes de dados,", Math.round(bytes / 1024) + " KB comprimidos (" + Math.round(json.length / 1024) + " KB sem compressão)");
   process.exit(0);
 }
 fs.writeFileSync(path.join(out, "index.html"), page);

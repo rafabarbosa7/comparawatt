@@ -54,7 +54,11 @@ jobs:
           path: data/comparador.db
           key: db-${{ github.run_id }}
 
+      # O FTP gratuito da InfinityFree é por vezes lento: mais tempo de espera e uma 2.ª tentativa.
+      # Um envio interrompido não estraga o site (ver scripts/build-demo.mjs): fica a versão anterior.
       - name: Enviar para o alojamento (FTP)
+        id: ftp1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -62,3 +66,19 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./site/
           server-dir: /htdocs/
+          timeout: 180000
+
+      - name: Esperar antes de repetir o envio
+        if: steps.ftp1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Repetir envio
+        if: steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./site/
+          server-dir: /htdocs/
+          timeout: 180000
